@@ -1,0 +1,23 @@
+# SYNTHETIC PORTFOLIO DEMONSTRATION DATA — NOT REAL PRODUCTION OUTPUT
+# Illustrative thresholds used: XAU min_ppm=1100 min_velocity=100 min_profit=100 | EUR min_ppm=250 min_velocity=45 min_profit=10 | GBP min_ppm=300 min_velocity=40 min_profit=10
+# CRITICAL fires when all gates met AND PPM > 2x symbol floor | REPEAT fires when all gates met AND session violations >= 3 | HIGH fires when all gates met first/second time | PASS when any gate blocked | EXCLUDED when hold > monitoring window
+CloseTime,Account,Ticket,Symbol,HoldSec,NetProfit,MaxPPM,Velocity,Violations,RiskLevel,Note
+2026-01-10 09:00:09,10003,300001,EURUSD,8,14.00,304,38.0,0,PASS,Velocity 38.0 below EUR floor (45) — triple gate blocked at velocity
+2026-01-10 09:01:34,10003,300002,EURUSD,12,14.00,304,25.3,0,PASS,Velocity 25.3 below EUR floor (45) — triple gate blocked at velocity
+2026-01-10 09:02:58,10003,300003,EURUSD,13,13.00,286,22.0,0,PASS,Velocity 22.0 below EUR floor (45) — triple gate blocked at velocity
+2026-01-10 09:04:28,10003,300004,GBPUSD,18,11.40,340,18.9,0,PASS,Velocity 18.9 below GBP floor (40) — triple gate blocked at velocity
+2026-01-10 09:05:51,10003,300005,EURUSD,21,14.00,304,14.5,0,PASS,Velocity 14.5 below EUR floor (45) — triple gate blocked at velocity
+2026-01-10 09:07:43,10003,300006,XAUUSD,28,81.00,1549,55.3,0,PASS,Net profit $81 below XAU floor ($100) — triple gate blocked at profit; velocity 55.3 also below floor (100)
+2026-01-10 09:18:12,10004,400001,XAUUSD,2892,3750.00,7119,2.5,0,EXCLUDED,Hold 2892s exceeds monitoring window — not analyzed. Note: PPM 7119 but velocity only 2.5 PPM/sec; long-duration gain would pass velocity gate if analyzed
+2026-01-10 09:47:22,10001,100001,EURUSD,1942,11.50,1106,0.6,0,EXCLUDED,Hold 1942s exceeds monitoring window — not analyzed
+2026-01-10 11:18:05,10001,100002,XAUUSD,2885,-8.25,604,0.2,0,EXCLUDED,Hold 2885s exceeds monitoring window — not analyzed
+2026-01-10 12:35:07,10004,400002,EURUSD,9307,525.00,4876,0.5,0,EXCLUDED,Hold 9307s exceeds monitoring window — not analyzed. Note: PPM 4876 but velocity only 0.5 PPM/sec; sustained directional move over 2.5 hours
+2026-01-10 14:00:04,10002,200001,XAUUSD,3,530.00,2020,673.3,1,HIGH,All gates met: profit $530 >= $100 / PPM 2020 >= 1100 / velocity 673.3 >= 100 — violation #1 for this account
+2026-01-10 14:02:19,10002,200002,XAUUSD,4,404.00,1924,481.0,2,HIGH,All gates met: profit $404 >= $100 / PPM 1924 >= 1100 / velocity 481.0 >= 100 — violation #2 for this account
+2026-01-10 14:05:35,10002,200003,XAUUSD,2,708.00,2240,1120.0,3,CRITICAL,PPM 2240 exceeds 2x symbol floor (2200) — single-trade severity flag regardless of violation count
+2026-01-10 14:22:18,10001,100003,GBPUSD,4638,2.50,237,0.1,0,EXCLUDED,Hold 4638s exceeds monitoring window — not analyzed
+2026-01-10 14:31:00,10004,400005,XAUUSD,55,315.00,1204,21.9,0,PASS,Hold 55s within window — analyzed. Velocity 21.9 below XAU floor (100) — $315 profit does not trigger flag; price moved steadily not instantaneously
+2026-01-10 16:30:05,10002,200004,XAUUSD,3,535.00,2030,676.7,4,REPEAT,All gates met: profit $535 / PPM 2030 / velocity 676.7 — violation #4 in session; behavioral pattern flag
+2026-01-11 08:58:44,10004,400003,XAUUSD,3524,1417.50,3606,1.0,0,EXCLUDED,Hold 3524s exceeds monitoring window — not analyzed. Note: PPM 3606 but velocity only 1.0 PPM/sec; overnight directional trade
+2026-01-11 10:05:44,10001,100004,EURUSD,2744,6.50,644,0.2,0,EXCLUDED,Hold 2744s exceeds monitoring window — not analyzed
+2026-01-11 11:42:30,10004,400004,GBPUSD,5250,272.50,4358,0.8,0,EXCLUDED,Hold 5250s exceeds monitoring window — not analyzed. Note: PPM 4358 but velocity only 0.8 PPM/sec; trend trade held 87 minutes

@@ -1,0 +1,21 @@
+# Sensitive / binary artifacts
+*.lic
+*.exe
+*.ex4
+*.zip
+.env
+
+# Python
+__pycache__/
+
+# Logs
+*.log
+
+# Excluded data patterns
+ReportHistory*
+*_private*
+*_secret*
+
+# OS
+Thumbs.db
+.DS_Store
